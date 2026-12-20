@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+/* Focus — "desk lamp": quiet graphite surfaces, one tomato accent, and a distinct colour for each kind of break. */
+@theme {
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+  --font-frame: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-rest: var(--rest);
+  --color-long: var(--long);
+  --color-down: var(--down);
+  --color-frame: #f5f4f0;
+  --color-frame-ink: #101828;
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f1f2f4;
+  --surface: #ffffff;
+  --raised: #f7f8f9;
+  --ink: #16181d;
+  --muted: #5b616d;
+  --line: #d9dce2;
+  --accent: #c2371f;
+  --accent-ink: #ffffff;
+  --rest: #1d7a5a;
+  --long: #2f58c0;
+  --down: #b42318;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121418;
+  --surface: #1a1d23;
+  --raised: #21252d;
+  --ink: #eceef2;
+  --muted: #9aa1ad;
+  --line: #2d323c;
+  --accent: #ff7d63;
+  --accent-ink: #26110c;
+  --rest: #4fd1a1;
+  --long: #7fa4ff;
+  --down: #ff8a80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #121418;
+    --surface: #1a1d23;
+    --raised: #21252d;
+    --ink: #eceef2;
+    --muted: #9aa1ad;
+    --line: #2d323c;
+    --accent: #ff7d63;
+    --accent-ink: #26110c;
+    --rest: #4fd1a1;
+    --long: #7fa4ff;
+    --down: #ff8a80;
+  }
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100svh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+dialog::backdrop {
+  background: rgb(8 10 14 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
